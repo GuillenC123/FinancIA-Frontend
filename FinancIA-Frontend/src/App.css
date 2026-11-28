@@ -1577,6 +1577,367 @@
   text-align: center;
 }
 
+.financial-chat {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0, 1fr);
+  min-height: min(72dvh, 720px);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-contour);
+}
+
+.financial-chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.financial-chat-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.financial-chat-new:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.financial-chat-new svg {
+  color: var(--petrol);
+}
+
+.financial-chat-sidebar h3 {
+  margin: 8px 4px 0;
+  color: var(--ink-subtle);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.financial-chat-sidebar-note {
+  margin: 0 4px;
+  color: var(--ink-subtle);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.financial-chat-conversations {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.financial-chat-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+.financial-chat-conversation.active {
+  background: var(--petrol-soft);
+  color: var(--petrol-deep);
+}
+
+.financial-chat-conversation:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.financial-chat-conversation strong {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.financial-chat-conversation small {
+  color: var(--ink-subtle);
+  font-size: 0.6875rem;
+}
+
+.financial-chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 18px 14px;
+}
+
+.financial-chat-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  color: var(--ink-subtle);
+  font-size: 0.75rem;
+}
+
+.financial-chat-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-subtle);
+}
+
+.financial-chat-status-dot.online {
+  background: var(--income);
+}
+
+.financial-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 4px;
+  overscroll-behavior: contain;
+}
+
+.financial-chat-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  padding: 20px;
+  text-align: center;
+}
+
+.financial-chat-empty h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.financial-chat-empty > p {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.financial-chat-empty > .primary-button {
+  margin: 8px 0 0;
+}
+
+.financial-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.financial-chat-suggestions button {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.financial-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: min(88%, 700px);
+}
+
+.financial-chat-message.from-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.financial-chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--petrol-soft);
+  color: var(--petrol);
+}
+
+.financial-chat-message.from-user .financial-chat-avatar {
+  background: var(--ink);
+  color: #fff;
+}
+
+.financial-chat-message-content {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 4px 12px 12px;
+  background: var(--ground);
+}
+
+.financial-chat-message.from-user .financial-chat-message-content {
+  border-radius: 12px 4px 12px 12px;
+  background: var(--petrol);
+  color: #fff;
+}
+
+.financial-chat-message-content > strong {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.financial-chat-message-content > p {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.financial-chat-message.from-user .financial-chat-message-content > p {
+  color: #fff;
+}
+
+.financial-chat-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.financial-chat-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-subtle);
+  animation: chat-typing 1s infinite ease-in-out;
+}
+
+.financial-chat-typing i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.financial-chat-typing i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes chat-typing {
+  50% { opacity: 0.35; transform: translateY(-2px); }
+}
+
+.financial-chat-loading {
+  align-self: center;
+  margin: auto;
+  color: var(--ink-subtle);
+  font-size: 0.8125rem;
+}
+
+.financial-chat-error {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-control);
+  background: var(--expense-soft);
+  color: var(--expense);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.financial-chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.financial-chat-composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 150px;
+  resize: vertical;
+  padding: 9px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.financial-chat-composer textarea:disabled {
+  cursor: not-allowed;
+}
+
+.financial-chat-composer .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 92px;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--petrol);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.financial-chat-composer .primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.financial-chat-disclaimer {
+  margin-top: 8px;
+  color: var(--ink-subtle);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.spin {
+  animation: chat-spin 1s linear infinite;
+}
+
+@keyframes chat-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ─── Administración ────────────────────────────────────── */
 
 .admin-view {
@@ -3456,5 +3817,82 @@
   .admin-pagination {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 860px) {
+  .financial-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(112px, auto) minmax(0, 1fr);
+    min-height: min(72dvh, 760px);
+  }
+
+  .financial-chat-sidebar {
+    gap: 8px;
+    overflow: hidden;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .financial-chat-sidebar h3,
+  .financial-chat-sidebar-note {
+    display: none;
+  }
+
+  .financial-chat-new {
+    align-self: flex-start;
+    min-height: 34px;
+    font-size: 0.8125rem;
+  }
+
+  .financial-chat-conversations {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .financial-chat-conversation {
+    flex: 0 0 min(200px, 58vw);
+    padding: 7px 9px;
+  }
+
+  .financial-chat-main {
+    min-height: 0;
+    padding: 9px 12px 12px;
+  }
+
+  .financial-chat-messages {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 520px) {
+  .financial-chat {
+    min-height: 68dvh;
+  }
+
+  .financial-chat-message {
+    max-width: 96%;
+  }
+
+  .financial-chat-composer {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .financial-chat-composer .primary-button {
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+  }
+
+  .financial-chat-composer .primary-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

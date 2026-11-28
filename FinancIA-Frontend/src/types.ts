@@ -10,7 +10,6 @@ export type ViewId =
   | 'admin-audit'
 
 export type ModalState =
-  | { type: 'consultation' }
   | { type: 'details'; title: string; content: string }
   | { type: 'twofactor' }
   | { type: 'profileSettings' }

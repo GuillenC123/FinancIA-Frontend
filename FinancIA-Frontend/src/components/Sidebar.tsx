@@ -7,7 +7,6 @@ import {
   House,
   LogOut,
   MessagesSquare,
-  Plus,
   ShieldCheck,
   ShieldPlus,
   Tags,
@@ -36,7 +35,7 @@ const navIcons: Record<ViewId, LucideIcon> = {
 type SidebarProps = {
   activeView: ViewId
   onChangeView: (view: ViewId) => void
-  onNewConsultation: () => void
+  onOpenAssistant: () => void
   onLogout: () => void
   user: CurrentUser | null
   twoFactorEnabled: boolean
@@ -47,7 +46,7 @@ type SidebarProps = {
 export function Sidebar({
   activeView,
   onChangeView,
-  onNewConsultation,
+  onOpenAssistant,
   onLogout,
   user,
   twoFactorEnabled,
@@ -90,9 +89,9 @@ export function Sidebar({
       </div>
 
       {!isAdmin && (
-        <button className="primary-button" type="button" onClick={onNewConsultation}>
-          <Plus size={18} strokeWidth={2} aria-hidden="true" />
-          <span className="button-label">Nueva consulta</span>
+        <button className="primary-button" type="button" onClick={onOpenAssistant}>
+          <MessagesSquare size={18} strokeWidth={2} aria-hidden="true" />
+          <span className="button-label">Abrir chat IA</span>
         </button>
       )}
 

@@ -45,6 +45,31 @@ export type CurrentUser = {
   role: string
 }
 
+export type FinancialConversation = {
+  id: string
+  userId: string
+  title: string
+  active: boolean
+  creationDate: string
+  updateDate: string
+}
+
+export type FinancialChatMessage = {
+  id: string
+  conversationId: string
+  type: 'USER' | 'ASSISTANT'
+  content: string
+  creationDate: string
+}
+
+export type FinancialChatStreamResponse = {
+  type: 'START' | 'CHUNK' | 'COMPLETE' | 'ERROR'
+  conversationId: string
+  messageId: string | null
+  content: string | null
+  creationDate: string | null
+}
+
 export type AdminDashboard = {
   period: { from: string; to: string }
   timeZone: string
@@ -354,9 +379,17 @@ export function getToken() {
 }
 
 export function getNotificationsWebSocketUrl(token: string) {
+  return getWebSocketUrl('/ws/notifications', token)
+}
+
+export function getFinancialChatWebSocketUrl(token: string) {
+  return getWebSocketUrl('/ws/financial-chat', token)
+}
+
+function getWebSocketUrl(path: string, token: string) {
   const baseUrl = new URL(API_BASE_URL || window.location.origin, window.location.origin)
   baseUrl.protocol = baseUrl.protocol === 'https:' ? 'wss:' : 'ws:'
-  baseUrl.pathname = '/ws/notifications'
+  baseUrl.pathname = path
   baseUrl.search = ''
   baseUrl.searchParams.set('token', token)
   return baseUrl.toString()
@@ -382,6 +415,20 @@ export function saveTwoFactorEnabled(enabled: boolean) {
 
 export function getCurrentUser() {
   return request<CurrentUser>('/api/v1/users/me')
+}
+
+export function getFinancialConversations() {
+  return request<FinancialConversation[]>('/api/v1/assistent/chats')
+}
+
+export function createFinancialConversation() {
+  return request<FinancialConversation>('/api/v1/assistent/chats', { method: 'POST' })
+}
+
+export function getFinancialChatMessages(conversationId: string) {
+  return request<FinancialChatMessage[]>(
+    `/api/v1/assistent/chats/${encodeURIComponent(conversationId)}/messages`,
+  )
 }
 
 export function registerUser(payload: RegisterPayload) {
