@@ -97,20 +97,24 @@ export function AsistenteView() {
     getFinancialConversations()
       .then((items) => {
         if (cancelled) return
-        setConversations([...items].sort((a, b) => {
+        const ordered = [...items].sort((a, b) => {
           const aDate = new Date(a.updateDate || a.creationDate).getTime()
           const bDate = new Date(b.updateDate || b.creationDate).getTime()
           return bDate - aDate
-        }))
-        if (items.length > 0) {
+        })
+        setConversations(ordered)
+        if (ordered.length > 0) {
           setMessagesLoading(true)
-          setSelectedConversationId(items[0].id)
+          setSelectedConversationId(ordered[0].id)
         } else {
           setMessagesLoading(false)
         }
       })
       .catch((requestError: unknown) => {
-        if (!cancelled) setError(errorMessage(requestError))
+        if (!cancelled) {
+          setError(errorMessage(requestError))
+          setMessagesLoading(false)
+        }
       })
       .finally(() => {
         if (!cancelled) setConversationsLoading(false)
