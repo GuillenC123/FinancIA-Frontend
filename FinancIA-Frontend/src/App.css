@@ -1824,6 +1824,63 @@
   white-space: pre-wrap;
 }
 
+.financial-chat-markdown {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.financial-chat-markdown > :first-child {
+  margin-top: 0;
+}
+
+.financial-chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.financial-chat-markdown p {
+  margin: 0 0 0.7em;
+}
+
+.financial-chat-markdown h1,
+.financial-chat-markdown h2,
+.financial-chat-markdown h3,
+.financial-chat-markdown h4 {
+  margin: 0.85em 0 0.35em;
+  font-size: 1em;
+  line-height: 1.35;
+}
+
+.financial-chat-markdown ul,
+.financial-chat-markdown ol {
+  margin: 0.45em 0;
+  padding-left: 1.35rem;
+}
+
+.financial-chat-markdown li + li {
+  margin-top: 0.25em;
+}
+
+.financial-chat-markdown hr {
+  margin: 0.8em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.financial-chat-markdown pre {
+  overflow-x: auto;
+  padding: 0.7em;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.financial-chat-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
 .financial-chat-message.from-user .financial-chat-message-content > p {
   color: #fff;
 }

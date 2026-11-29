@@ -17,6 +17,7 @@ import {
   type FinancialConversation,
   type FinancialChatStreamResponse as FinancialChatStreamResponseType,
 } from '../api'
+import { AssistantMessageContent } from '../components/AssistantMessageContent'
 
 type ChatMessageView = FinancialChatMessage & {
   pending?: boolean
@@ -417,7 +418,9 @@ export function AsistenteView() {
                 </span>
                 <div className="financial-chat-message-content">
                   <strong>{message.type === 'USER' ? 'Tú' : 'FinancIA'}</strong>
-                  <p>{message.content || (message.pending ? 'Pensando…' : '')}</p>
+                  {message.type === 'ASSISTANT' && message.content
+                    ? <AssistantMessageContent content={message.content} />
+                    : <p>{message.content || (message.pending ? 'Pensando…' : '')}</p>}
                   {message.pending && <span className="financial-chat-typing"><i /><i /><i /></span>}
                 </div>
               </article>
