@@ -1,32 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ChartPie, MessageSquarePlus, ShieldCheck, X } from 'lucide-react'
+import { ChartPie, ShieldCheck, X } from 'lucide-react'
 import { changePassword, confirmTwoFactor, setupTwoFactor, suspendUser } from '../api'
 import type { DetailModalProps } from '../types'
 
 const CloseIcon = () => <X size={18} strokeWidth={2} aria-hidden="true" />
 
-type ConsultationModalProps = {
-  onClose: () => void
-}
-export function ConsultationModal({ onClose }: ConsultationModalProps) {
-  return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <div className="modal-card consultation-modal" role="dialog" aria-modal="true" aria-labelledby="consultation-title" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="modal-heading">
-          <div className="modal-icon" aria-hidden="true"><MessageSquarePlus size={20} strokeWidth={1.75} /></div>
-          <div>
-            <h2 id="consultation-title">Nueva consulta</h2>
-            <p>El backend todavía no ofrece un endpoint para realizar consultas de IA.</p>
-          </div>
-          <button className="close-button" type="button" onClick={onClose} aria-label="Cerrar"><CloseIcon /></button>
-        </div>
-        <div className="modal-actions">
-          <button className="secondary-button" type="button" onClick={onClose}>Cerrar</button>
-        </div>
-      </div>
-    </div>
-  )
-}
 type TwoFactorModalProps = {
   onClose: () => void
   onActivated: () => void

@@ -3,7 +3,7 @@ import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const backendTarget = env.BACKEND_PROXY_URL || 'https://financia-api-vnoe.onrender.com'
+  const backendTarget = env.BACKEND_PROXY_URL || 'http://localhost:8080'
   const websocketTarget = new URL(backendTarget)
   websocketTarget.protocol = websocketTarget.protocol === 'https:' ? 'wss:' : 'ws:'
 
@@ -23,6 +23,9 @@ export default defineConfig(({ mode }) => {
           target: websocketTarget.toString(),
           ws: true,
           changeOrigin: true,
+          configure: (proxy) => {
+            proxy.on('proxyReqWs', (proxyReq) => proxyReq.removeHeader('origin'))
+          },
         },
       },
     },

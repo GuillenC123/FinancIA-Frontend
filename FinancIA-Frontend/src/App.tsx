@@ -10,7 +10,7 @@ import {
   type CurrentUser,
 } from './api'
 import { Sidebar } from './components/Sidebar'
-import { ConsultationModal, DetailsModal, ProfileSettingsModal, TwoFactorModal } from './components/Modals'
+import { DetailsModal, ProfileSettingsModal, TwoFactorModal } from './components/Modals'
 import { Notifications } from './components/Notifications'
 import { AuthView } from './pages/AuthView'
 import { AsistenteView } from './pages/AsistenteView'
@@ -139,7 +139,7 @@ function App() {
       <Sidebar
         activeView={visibleView}
         onChangeView={setActiveView}
-        onNewConsultation={() => setModal({ type: 'consultation' })}
+        onOpenAssistant={() => setActiveView('asistente')}
         onLogout={logout}
         user={user}
         twoFactorEnabled={twoFactorEnabled}
@@ -162,9 +162,6 @@ function App() {
         )}
       </main>
 
-      {modal?.type === 'consultation' && (
-        <ConsultationModal onClose={() => setModal(null)} />
-      )}
       {modal?.type === 'details' && (
         <DetailsModal title={modal.title} content={modal.content} onClose={() => setModal(null)} />
       )}
